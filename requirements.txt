@@ -1,9 +1,10 @@
-# Khuyến nghị cả nhóm sử dụng Python 3.11 hoặc 3.12 để tương thích tốt nhất với scikit-learn, pyarrow và PySpark
-pandas>=2.2.0
-numpy>=1.26.0
-scikit-learn>=1.5.0
-pyarrow>=16.0.0
-matplotlib>=3.8.0
-seaborn>=0.13.0
-joblib>=1.4.0
-ipykernel
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+pyarrow>=14.0.0
+joblib>=1.3.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+pyspark>=3.5.0
+psutil>=5.9.0
+streamlit>=1.30.0
