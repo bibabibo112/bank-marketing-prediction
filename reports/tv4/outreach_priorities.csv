@@ -1,0 +1,4 @@
+group,customers,subscriptions,subscription_rate
+all_test,8236,928,0.11267605633802817
+random_forest_top_10_percent,824,430,0.5218446601941747
+previous_campaign_success,279,172,0.6164874551971327

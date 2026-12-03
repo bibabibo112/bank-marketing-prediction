@@ -1,8 +1,8 @@
-Model,Threshold,Precision,Recall,F1-Score,ROC-AUC,PR-AUC,TN,FP,FN,TP
-Dummy (Most Frequent),0.1,0.0,0.0,0.0,0.5,0.1127,7308,0,928,0
-Logistic Regression (Full),0.1,0.1127,1.0,0.2026,0.8002,0.446,5,7303,0,928
-Logistic Regression (No Collinear),0.1,0.1128,1.0,0.2028,0.7987,0.4444,12,7296,0,928
-Decision Tree (không duration),0.1,0.3661,0.6616,0.4714,0.803,0.4686,6245,1063,314,614
-Decision Tree (có duration),0.1,0.4268,0.9429,0.5876,0.9443,0.6342,6133,1175,53,875
-Random Forest (không duration),0.1,0.3521,0.6724,0.4622,0.8121,0.4879,6160,1148,304,624
-Random Forest (có duration),0.1,0.4066,0.9504,0.5696,0.9456,0.6659,6021,1287,46,882
+Model,Threshold,Precision,Recall,F1-Score,ROC-AUC,PR-AUC,TN,FP,FN,TP,Accuracy
+Dummy (Most Frequent),0.5,0.0,0.0,0.0,0.5,0.1127,7308,0,928,0,0.8873239436619719
+Logistic Regression (Full),0.5,0.3593,0.6455,0.4617,0.8002,0.446,6240,1068,329,599,0.830378824672171
+Logistic Regression (No Collinear),0.5,0.3483,0.653,0.4543,0.7987,0.4444,6174,1134,322,606,0.8232151529868869
+Decision Tree (không duration),0.5,0.6687,0.2349,0.3477,0.803,0.4686,7200,108,710,218,0.9006799417192812
+Decision Tree (có duration),0.5,0.6355,0.528,0.5768,0.9443,0.6342,7027,281,438,490,0.9127003399708596
+Random Forest (không duration),0.5,0.6737,0.2425,0.3566,0.8121,0.4879,7199,109,703,225,0.9014084507042254
+Random Forest (có duration),0.5,0.7385,0.3287,0.4549,0.9455,0.6657,7200,108,623,305,0.9112433220009714
