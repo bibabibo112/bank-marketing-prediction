@@ -1,3 +1,3 @@
-features,columns,cv_ap_mean,selected
-full,64,0.45009644,True
-reduced,62,0.44900647,False
+features,columns,best_C,cv_ap_mean,selected
+full,64,1.0,0.44565323016191083,True
+reduced,62,0.01,0.4363582735750204,False
