@@ -3,21 +3,34 @@
 Dự án Phân tích Dữ liệu Lớn dự đoán khách hàng đăng ký tiền gửi có kỳ hạn (`y = 1`) trên bộ dữ liệu **UCI Bank Marketing** (`bank-additional-full.csv`), cố định `RANDOM_STATE = 42`.
 
 ## 1. Cấu trúc thư mục
+
 ```text
+bank-marketing-prediction/
 ├── data/
 │   ├── raw/                  # Dữ liệu gốc bank-additional-full.csv
-│   └── processed/            # Dữ liệu sạch (.parquet) & data_dictionary.md
-├── models/                   # preprocessor.joblib & feature_metadata.json
-├── notebooks/                # Các notebook phân tích & huấn luyện theo thứ tự
-├── reports/figures/          # Biểu đồ xuất ra phục vụ báo cáo
+│   └── processed/            # Dữ liệu đã làm sạch & tách train/test (.parquet)
+├── notebooks/
+│   ├── 01_eda_preprocessing.ipynb         # Khám phá dữ liệu, xử lý rò rỉ (loại bỏ duration) & tách tập
+│   ├── 02_decision_tree_rf.ipynb          # Huấn luyện, tinh chỉnh DT/RF & tối ưu ngưỡng kinh doanh
+│   ├── 03_spark_mllib.ipynb               # Pipeline PySpark MLlib (VectorAssembler, DT, RF)
+│   └── 04_experiments_comparison.ipynb    # Benchmark tốc độ & bộ nhớ Spark vs scikit-learn (1x–25x)
 ├── src/
-│   └── metrics.py            # Hàm evaluate() dùng chung cho cả nhóm
-└── requirements.txt          # Danh sách thư viện chuẩn
----
+│   ├── features.py           # Hàm tạo đặc trưng dùng chung cho huấn luyện và demo
+│   └── metrics.py            # Các hàm đánh giá và tính toán lợi nhuận
+├── app/
+│   └── app.py                # Giao diện Demo tương tác bằng Streamlit
+├── models/                   # Lưu preprocessor, mô hình đã huấn luyện và threshold.json
+├── reports/
+│   ├── figures/              # Toàn bộ biểu đồ phân tích và đánh giá
+│   └── spark_vs_sklearn.csv  # Bảng kết quả thực nghiệm mở rộng quy mô
+├── requirements.txt
+└── README.md
+```
 
 ## 5. Phân công nhiệm vụ các thành viên tiếp theo
 
 ### Thành viên 2: Decision Tree, Random Forest & Tối ưu ngưỡng kinh doanh (`notebooks/02_decision_tree_rf.ipynb`)
+
 1. Đọc `data/processed/train.parquet` và `test.parquet` (bản chính, không có `duration`).
 2. Huấn luyện **Baseline** Decision Tree & Random Forest với tham số mặc định, ghi lại kết quả bằng `src.metrics.evaluate()`.
 3. Tinh chỉnh siêu tham số bằng **Stratified Cross-Validation chỉ trên tập `train`** (`max_depth`, `min_samples_leaf`, `n_estimators`, `class_weight`...). Tối ưu theo **PR-AUC hoặc F1** (không dùng Accuracy).
@@ -28,6 +41,7 @@ Dự án Phân tích Dữ liệu Lớn dự đoán khách hàng đăng ký tiề
 8. Viết **Mục 4** trong báo cáo (Mô hình cây và tối ưu ngưỡng).
 
 ### Thành viên 3: PySpark MLlib, Demo & Quản lý Repo (`notebooks/03_spark_mllib.ipynb` & `app/`)
+
 1. Đọc file `.parquet` bằng PySpark; dùng `VectorAssembler` gom các cột đặc trưng (dữ liệu đã One-Hot nên không cần `StringIndexer`).
 2. Huấn luyện Decision Tree và Random Forest bằng **Spark MLlib**, đối chiếu kết quả với bản scikit-learn của TV2 (cùng split) để xác nhận pipeline hoạt động đúng.
 3. **Thí nghiệm mở rộng (Scalability):** Nhân bản tập `train` ở các mức `1x`, `10x`, `50x`, `100x`, đo thời gian huấn luyện và mức tiêu thụ RAM (chạy lặp lại nhiều lần lấy trung bình; thảo luận trung thực về overhead của Spark ở chế độ local với dữ liệu nhỏ).
@@ -36,6 +50,7 @@ Dự án Phân tích Dữ liệu Lớn dự đoán khách hàng đăng ký tiề
 6. Viết **Mục 2** (Cơ sở lý thuyết) và phần kiến trúc Spark trong **Mục 3**.
 
 ### Thành viên 4: Baseline tuyến tính, Rò rỉ `duration` & Xử lý mất cân bằng (`notebooks/04_experiments_comparison.ipynb`)
+
 1. **Baseline đối chứng:** Chạy mô hình ngây thơ (luôn dự đoán `"no"`) để chỉ ra sự sai lệch của Accuracy; chạy **Logistic Regression** (bắt buộc bọc `StandardScaler` chỉ `fit` trên `train` và cân nhắc loại bớt biến vĩ mô tương quan $>0.9$ như `euribor3m`, `nr.employed`).
 2. **Thí nghiệm Data Leakage:** Huấn luyện cùng một cấu hình mô hình trên `train.parquet` và `train_with_duration.parquet`, so sánh bằng cùng bộ chỉ số để chứng minh mức độ sai lệch do `duration` gây ra.
 3. **Thí nghiệm mất cân bằng:** So sánh `class_weight`, Oversampling (SMOTE/RandomOverSampler) và Undersampling. **Bắt buộc** đặt bước resampling bên trong `imblearn.Pipeline` và nằm trong vòng Cross-Validation của `train` (tuyệt đối không resample trước khi chia tập).
@@ -46,6 +61,7 @@ Dự án Phân tích Dữ liệu Lớn dự đoán khách hàng đăng ký tiề
 ---
 
 ## 6. Quy tắc làm việc chung (Cả nhóm)
+
 - **Git Workflow:** Mỗi thành viên tạo nhánh riêng (ví dụ: `feat/tv2-tree-models`, `feat/tv3-spark-demo`, `feat/tv4-experiments`), không làm việc trực tiếp hay ghi đè notebook của người khác, merge vào `main` qua Pull Request.
 - **Thống nhất đánh giá:** Mọi bảng so sánh mô hình đều phải chạy trên cùng bộ split (`data/processed/`), cùng `RANDOM_STATE = 42` và cùng gọi hàm `evaluate()` trong `src/metrics.py`.
 - **Đồng bộ số liệu:** Tổ chức họp ngắn ngay sau khi TV2 và TV4 có kết quả chạy đầu tiên để chốt bảng số liệu chung trước khi viết báo cáo.
